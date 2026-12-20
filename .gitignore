@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Generated client build
+/client/public/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

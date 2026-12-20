@@ -1,0 +1,132 @@
+[
+  {
+    "region": "local",
+    "regionName": "Local",
+    "name": "LC",
+    "key": "LC",
+    "playerCount": 0,
+    "playerCapacity": 40,
+    "isPrivate": false,
+    "port": 8080
+  },
+  {
+    "region": "eu",
+    "regionName": "Frankfurt",
+    "name": "AB",
+    "key": "gst-nb28l-gnq52",
+    "playerCapacity": 20,
+    "playerCount": 0,
+    "state": "Ready",
+    "version": "1.31"
+  },
+  {
+    "region": "eu",
+    "regionName": "Frankfurt",
+    "name": "FU",
+    "key": "gst-nb28l-nfdsx",
+    "playerCapacity": 20,
+    "playerCount": 0,
+    "state": "Allocated",
+    "version": "1.31"
+  },
+  {
+    "region": "eu",
+    "regionName": "Frankfurt",
+    "name": "XP",
+    "key": "mem-q5zd6-6zcwh",
+    "playerCapacity": 80,
+    "playerCount": 0,
+    "state": "Reserved",
+    "version": "1.31"
+  },
+  {
+    "region": "na",
+    "regionName": "Miami",
+    "name": "AF",
+    "key": "gst-bx4hb-5kn9b",
+    "playerCapacity": 20,
+    "playerCount": 0,
+    "state": "Reserved",
+    "version": "1.31"
+  },
+  {
+    "region": "na",
+    "regionName": "Miami",
+    "name": "DR",
+    "key": "mem-4lgmr-m5f69",
+    "playerCapacity": 80,
+    "playerCount": 0,
+    "state": "Allocated",
+    "version": "1.31"
+  },
+  {
+    "region": "na",
+    "regionName": "Miami",
+    "name": "PK",
+    "key": "mem-4lgmr-928p5",
+    "playerCapacity": 80,
+    "playerCount": 0,
+    "state": "Reserved",
+    "version": "1.31"
+  },
+  {
+    "region": "na",
+    "regionName": "Miami",
+    "name": "PM",
+    "key": "gst-bx4hb-wpbd6",
+    "playerCapacity": 20,
+    "playerCount": 0,
+    "state": "Allocated",
+    "version": "1.31"
+  },
+  {
+    "region": "na",
+    "regionName": "Miami",
+    "name": "TF",
+    "key": "gst-bx4hb-zd9tc",
+    "playerCapacity": 20,
+    "playerCount": 0,
+    "state": "Allocated",
+    "version": "1.31"
+  },
+  {
+    "region": "sea",
+    "regionName": "Singapore",
+    "name": "FR",
+    "key": "mem-n9jcq-jpbss",
+    "playerCapacity": 80,
+    "playerCount": 0,
+    "state": "Reserved",
+    "version": "1.31"
+  },
+  {
+    "region": "sea",
+    "regionName": "Singapore",
+    "name": "PC",
+    "key": "gst-5vtlr-gtpvm",
+    "playerCapacity": 20,
+    "playerCount": 0,
+    "state": "Allocated",
+    "version": "1.31"
+  },
+  {
+    "region": "sea",
+    "regionName": "Singapore",
+    "name": "UK",
+    "key": "gst-5vtlr-gkx9v",
+    "playerCapacity": 20,
+    "playerCount": 0,
+    "state": "Allocated",
+    "version": "1.31"
+  },
+  {
+    "region": "sea",
+    "regionName": "Singapore",
+    "name": "XS",
+    "key": "gst-5vtlr-96dxt",
+    "playerCapacity": 20,
+    "playerCount": 0,
+    "state": "Reserved",
+    "version": "1.31"
+  }
+]
