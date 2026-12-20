@@ -190,3 +190,109 @@ The local server handles client delivery, API requests, server information, and 
 
 The client and server must use compatible connection endpoints, protocols, server parameters, and authentication handling.
 
+### TLS Configuration
+
+Local HTTPS/WSS connections use development certificates generated with mkcert.
+
+Ensure the certificate and private key exist in the root `certs/` directory and match the filenames expected by the server.
+
+## Development Guide
+
+### Client Development
+
+1. Modify source files inside `client/package-source/`.
+2. Keep the build watcher running.
+3. Allow Vite to rebuild the client.
+4. Refresh the browser and test your changes.
+
+### Server Development
+
+1. Modify the relevant server-side implementation.
+2. Restart the server when necessary.
+3. Inspect terminal output for errors.
+4. Test the affected routes and connections.
+
+### Networking Development
+
+Test both the client and server whenever modifying connection logic.
+
+Verify connection URLs, server selection, authentication, WebSocket establishment, and packet handling.
+
+## Project Structure
+
+```text
+.
+├── client/
+│   ├── package-source/   # Client source files
+│   ├── public/           # Generated build output
+│   └── vite.config.js
+│
+├── server/               # Local server implementation
+├── certs/                # Local TLS certificates
+├── package.json
+├── package-lock.json
+├── .gitignore
+└── README.md
+```
+
+The `public/` and `certs/` directories are generated or configured locally and should not be committed.
+
+## Troubleshooting
+
+| Problem | Suggested solution |
+|---|---|
+| Port 8080 is occupied | Check processes using `netstat -ano \| findstr :8080`. |
+| Missing dependencies | Run `npm install`. |
+| Missing npm script | Inspect scripts using `npm run`. |
+| Client does not load | Check server output, build errors, and resource requests. |
+| WebSocket connection fails | Verify the endpoint, TLS configuration, and server routing. |
+| Missing certificates | Follow the mkcert setup instructions above. |
+| Certificate errors | Check certificate validity, hostname matching, and local trust configuration. |
+
+## Security
+
+- Never commit private keys, credentials, or authentication tokens.
+- Exclude generated build files and unnecessary dependencies.
+- Avoid exposing the development server unintentionally.
+- Review third-party dependencies and their licenses.
+- Use development certificates only for local development.
+
+## Licensing & Acknowledgements
+
+MooMoo.io is an original game developed by **FRVR**. Its trademarks and proprietary intellectual property remain the property of FRVR and/or their respective rights holders.
+
+This is an independent, unofficial implementation targeting MooMoo.io version 1.8.1. It is not affiliated with, endorsed by, or sponsored by FRVR.
+
+Original code independently developed for this project remains subject to the rights of its respective authors. Nothing in this repository grants permission to use FRVR-owned intellectual property.
+
+- [MooMoo.io Official Website](https://moomoo.io/)
+- [FRVR Official Website](https://frvr.com/)
+- [FRVR Legal](https://frvr.com/legal/)
+
+Unless a separate `LICENSE` file explicitly states otherwise, no open-source license is granted to this repository. Third-party dependencies remain subject to their respective licenses.
+
+## Contributing
+
+Contributions and improvements are welcome.
+
+Please follow the existing project structure, keep changes focused, and test the client and server before submitting changes.
+
+Review your changes:
+
+```bash
+git status
+git diff
+```
+
+Commit and push:
+
+```bash
+git add .
+git commit -m "Describe your changes"
+git push
+```
+
+---
+
+**MooMoo.io Local Replica**  
+An independent development project targeting MooMoo.io version 1.8.1.
