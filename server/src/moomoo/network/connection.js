@@ -44,17 +44,19 @@ export default class Connection {
     delete this.connections[id];
     this.count--;
   }
-  send(id, type) {
+  send(id, type, ...data) {
     const connection = this.connections[id];
-    const data = Array.prototype.slice.call(arguments, 2);
     if (connection && connection.ws.readyState === 1) {
       connection.ws.send(msgpack.encode([type, data]));
     }
   }
-  broadcast(type) {
-    const data = Array.prototype.slice.call(arguments, 1);
-    for (const id of Object.keys(this.connections)) {
-      this.send(Number(id), type, ...data);
+  broadcast(type, ...data) {
+    let payload = null;
+    for (const id in this.connections) {
+      const ws = this.connections[id].ws;
+      if (ws.readyState !== 1) continue;
+      payload ??= msgpack.encode([type, data]);
+      ws.send(payload);
     }
   }
   get full() {

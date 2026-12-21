@@ -81,29 +81,38 @@ function sendDir(player, dir) {
   }
 }
 function selectToBuild(player, index, weapon) {
-  if (!player.alive) {
+  if (!player.alive || !Number.isInteger(index)) {
     return;
   }
   if (weapon) {
+    const w = items.weapons[index];
+    if (!w || player.weapons[w.type] !== index) {
+      return;
+    }
     player.buildIndex = -1;
     player.weaponIndex = index;
   } else {
-    let canBuild = true;
-    for (let i = 0; i < items.list.length; i++) {
-      if (i === index) {
-        canBuild = player.canBuild(items.list[i]);
-        break;
-      }
+    const item = items.list[index];
+    if (!item || !player.items.includes(index)) {
+      return;
     }
-    if (!canBuild || player.buildIndex === index) {
-      player.buildIndex = -1;
-    } else {
-      player.buildIndex = index;
-    }
+    player.buildIndex = !player.canBuild(item) || player.buildIndex === index ? -1 : index;
   }
 }
+function isUpgradeOption(player, index) {
+  const weaponCount = items.weapons.length;
+  if (index < weaponCount) {
+    const w = items.weapons[index];
+    return w.age === player.upgrAge && (w.pre === undefined || player.weapons.includes(w.pre));
+  }
+  const item = items.list[index - weaponCount];
+  return !!item && item.age === player.upgrAge && (item.pre === undefined || player.items.includes(item.pre));
+}
 function sendUpgrade(game, player, index) {
-  if (!player.alive || index < 0 || index >= items.weapons.length + items.list.length) {
+  if (!player.alive || player.upgradePoints <= 0 || !Number.isInteger(index) || index < 0 || index >= items.weapons.length + items.list.length) {
+    return;
+  }
+  if (!isUpgradeOption(player, index)) {
     return;
   }
   if (items.weapons[index]) {
@@ -115,7 +124,7 @@ function sendUpgrade(game, player, index) {
     player.weapons[index < 9 ? 0 : 1] = index;
     game.send(player.id, "V", player.weapons, 1);
   } else {
-    index -= 16;
+    index -= items.weapons.length;
     const item = items.list[index];
     if (!item) {
       return;

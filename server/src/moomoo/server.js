@@ -1,4 +1,5 @@
 import msgpack from "msgpack-lite";
+import { log } from "../core/logger.js";
 import Connection from "./network/connection.js";
 import { handlePacket } from "./network/packetHandler.js";
 import UTILS from "./libs/utils.js";
@@ -26,6 +27,7 @@ export class game {
     this.config.isStarted = false;
     this.server = new Connection(Number(serverConfig.playerCapacity ?? 40), Number(serverConfig.playerCount ?? 0));
     this.players = new Map();
+    this.playersBySid = new Map();
     this.playerList = [];
     this.ais = [];
     this.gameObjects = [];
@@ -63,13 +65,14 @@ export class game {
     } catch (error) {
       this.server.disconnect(id);
       this.playersSid.splice(this.playersSid.indexOf(sid), 1);
-      console.error("[Game] Player creation failed:", error);
+      log.error("game", `player creation failed: ${error?.message ?? error}`);
       ws.close(1011, "Player initialization failed");
       return null;
     }
     player.visible = false;
     player.ws = ws;
     this.players.set(id, player);
+    this.playersBySid.set(sid, player);
     this.playerList.push(player);
     this.serverConfig.playerCount = this.count;
     ws.on("message", raw => {
@@ -104,10 +107,11 @@ export class game {
         this.playersSid.splice(sidIndex, 1);
       }
       this.players.delete(id);
+      this.playersBySid.delete(sid);
       this.serverConfig.playerCount = this.count;
       this.updateLeaderboard();
       this.iconCallback();
-      console.log(`Disconnected ${id} (${this.serverConfig.region}:${this.serverConfig.name}) ${this.count}/${this.maxPlayers}`);
+      log.info("game", `- sid=${sid} ${this.mode}:${this.serverConfig.region}:${this.serverConfig.name} ${this.count}/${this.maxPlayers}`);
     });
     const teamsData = [];
     if (this.tribeManager) {
@@ -119,7 +123,6 @@ export class game {
     this.send(id, "A", {
       teams: teamsData
     });
-    console.log(`Connected ${id} (${this.serverConfig.region}:${this.serverConfig.name}) ${this.count}/${this.maxPlayers}`);
     return id;
   }
   message(id, type, data) {
@@ -129,10 +132,10 @@ export class game {
     }
     try {
       if (!handlePacket(this, player, type, data)) {
-        console.log(`Unknown packet: ${type} from ${id}`);
+        log.limited("warn", "game", `unknown:${type}`, `unknown packet "${type}"`);
       }
     } catch (error) {
-      console.error(`Packet error from ${id}:`, error);
+      log.error("game", `packet error from ${id}: ${error?.stack ?? error}`);
       player.ws?.close(1011, "Packet processing error");
     }
   }
@@ -153,12 +156,7 @@ export class game {
     }
   }
   findPlayerBySID(sid) {
-    for (const player of this.playerList) {
-      if (player.sid === sid) {
-        return player;
-      }
-    }
-    return null;
+    return this.playersBySid.get(sid) ?? null;
   }
   updateLeaderboard() {
     const data = this.playerList.filter(player => player.alive).sort(UTILS.sortByPoints).slice(0, 10).flatMap(player => [player.sid, player.name, player.points]);
@@ -195,6 +193,7 @@ export class game {
     this.projectiles = [];
     this.playersSid = [];
     this.players.clear();
+    this.playersBySid.clear();
     this.objectManager = new ObjectManager(GameObject, this.gameObjects, UTILS, this.config, this.playerList, this);
     this.aiManager = new AiManager(this.ais, AI, this.playerList, items, this.objectManager, this.config, UTILS, this.scoreCallback.bind(this), this);
     this.projectileManager = new ProjectileManager(Projectile, this.projectiles, this.playerList, this.ais, this.objectManager, items, this.config, UTILS, this);
@@ -253,7 +252,7 @@ export class game {
       }
       for (const projectile of this.projectiles) {
         projectile.update(delta);
-      } // Turret targeting
+      }
       for (const player of this.playerList) {
         if (!player || !player.alive) {
           continue;
@@ -286,7 +285,7 @@ export class game {
             this.projectileManager.addProjectile(player.x, player.y, UTILS.getDirection(target.x, target.y, player.x, player.y), player.skin.turret.range, 1.5, player.skin.turret.proj, player);
           }
         }
-      } // Object targeting
+      }
       for (const obj of this.objectManager.updateObjects) {
         if (obj.shootCount > 0) {
           obj.shootCount -= delta;
@@ -329,7 +328,7 @@ export class game {
           this.projectileManager.addProjectile(obj.x, obj.y, obj.dir, obj.shootRange, 1.5, obj.projectile, obj.owner, obj.sid);
           this.broadcast("M", obj.sid, obj.dir);
         }
-      } // Player, AI and object updates
+      }
       for (const player of this.playerList) {
         if (!player) {
           continue;
@@ -356,14 +355,14 @@ export class game {
         this.send(player.id, "I", aiData);
         const objectsData = [];
         for (const obj of this.gameObjects) {
-          if (obj && obj.active && player.canSee(obj) && obj.visibleToPlayer(player) && !obj.sentTo[player.id]) {
+          if (obj && obj.active && !obj.sentTo[player.id] && player.canSee(obj) && obj.visibleToPlayer(player)) {
             obj.sentTo[player.id] = 1;
             objectsData.push(obj.sid, obj.x, obj.y, obj.dir, obj.scale, obj.type, obj.id, obj.owner?.sid);
           }
         }
-        this.send(player.id, "H", objectsData);
+        if (objectsData.length) this.send(player.id, "H", objectsData);
       }
-    }, 1000 / this.config.serverUpdateRate); // Leaderboard
+    }, 1000 / this.config.serverUpdateRate);
     this.gameIntervals.leaderboard = setInterval(() => {
       for (const player of this.playerList) {
         if (player.pps) {
@@ -371,7 +370,7 @@ export class game {
         }
       }
       this.updateLeaderboard();
-    }, 1000); // Minimap
+    }, 1000);
     this.gameIntervals.map = setInterval(() => {
       if (this.tribeManager) {
         for (const key in this.tribeManager.tribes) {

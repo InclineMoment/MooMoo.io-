@@ -1487,7 +1487,7 @@ function killObjects(sid) {
         objectManager.removeAllItems(sid);
     }
 }
-function killObject(e) {
+function killObject(sid) {
     objectManager.disableBySid(sid);
 }
 function updateStatusDisplay() {

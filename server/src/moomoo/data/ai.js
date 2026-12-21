@@ -4,7 +4,6 @@ export default function (sid, objectManager, players, items, UTILS, config, scor
     this.sid = sid;
     this.isAI = true;
     this.nameIndex = UTILS.randInt(0, config.cowNames.length - 1);
-    // INIT:
     this.init = function (x, y, dir, index, data) {
         this.x = x;
         this.y = y;

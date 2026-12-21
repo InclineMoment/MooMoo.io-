@@ -473,17 +473,14 @@ export default function (id, sid, config, UTILS, projectileManager, objectManage
     }
   };
   this.canBuild = function (item) {
-    if (config.inSandbox) {
-      return true;
-    }
-
-    const limit = item.group.limit;
-
-    if (limit && this.itemCounts[item.group.id] >= limit) {
+    const group = item.group;
+    const limit = config.inSandbox
+      ? group.sandboxLimit || (group.limit ? Math.max(group.limit * 3, 99) : 0)
+      : group.limit;
+    if (limit && (this.itemCounts[group.id] || 0) >= limit) {
       return false;
     }
-
-    return this.hasRes(item);
+    return config.inSandbox || this.hasRes(item);
   };
   this.gather = function () {
     this.noMovTimer = 0;
