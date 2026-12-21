@@ -312,11 +312,14 @@ function setInitData(data) {
 }
 let didLoad = false;
 var captchaReady = false;
+  let inWindow = true;
 window.onblur = function () {
     didLoad = false;
+    inWindow = false;
 };
 window.onfocus = function () {
     didLoad = true;
+    inWindow = true;
     if (player && player.alive) {
         resetMoveDir();
     }
@@ -2480,9 +2483,9 @@ function addProjectile(x, y, dir, range, speed, indx, layer, sid) {
     }
 }
 function remProjectile(sid, range) {
-    for (var i = 0; i < projectiles2.length; ++i) {
-        if (projectiles2[i].sid == sid) {
-            projectiles2[i].range = range;
+    for (var i = 0; i < projectiles.length; ++i) {
+        if (projectiles[i].sid == sid) {
+            projectiles[i].range = range;
         }
     }
 }
