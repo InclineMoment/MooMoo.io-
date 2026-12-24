@@ -130,7 +130,8 @@ certs/
 Start the development environment:
 
 ```bash
-npm run start:dev
+npm run build
+npm run start
 ```
 
 This starts the client build watcher and local server together.
