@@ -50,11 +50,12 @@ router.post("/redeem", async (req, res) => {
 });
 
 export function useToken(token) {
-  const [id, secret] = String(token).split(":");
+  const raw = String(token).replace(/^re:/, "");
+  const [id, secret] = raw.split(":");
   if (!id || !secret) return false;
   const key = `${id}:${createHash("sha256").update(secret).digest("hex")}`;
   const expires = tokens.get(key);
-  tokens.delete(key); // single use
+  tokens.delete(key);
   return expires > Date.now();
 }
 
