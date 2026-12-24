@@ -1,0 +1,20 @@
+{
+    "name": "server",
+    "version": "1.0.0",
+    "private": true,
+    "type": "commonjs",
+    "scripts": {
+        "start": "node --env-file=.env index.js"
+    },
+    "dependencies": {
+        "bad-words": "^3.0.4",
+        "capjs-core": "^0.1.26",
+        "express": "^5.3.0",
+        "msgpack-lite": "^0.2.4",
+        "serve-index": "^1.9.2",
+        "ws": "^8.23.4"
+    },
+    "engines": {
+        "node": ">=20.6"
+    }
+}

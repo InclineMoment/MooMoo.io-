@@ -1,0 +1,10 @@
+node_modules/
+**/node_modules/
+
+dist/
+.cache/
+*.lognode_modules/
+**/node_modules/
+dist/
+**/.cache/
+*.log
