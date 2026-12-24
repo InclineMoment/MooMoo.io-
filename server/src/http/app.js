@@ -36,7 +36,6 @@ export default function createApp(registry) {
   });
   app.use("/servers", ServersRouter);
   app.use("/api", createApiRouter(PUBLIC_DIR));
-
   app.use(express.static(PUBLIC_DIR, {
     index: "index.html",
     dotfiles: "ignore",

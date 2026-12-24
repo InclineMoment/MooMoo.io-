@@ -8,6 +8,7 @@
     "scripts": {
         "dev": "npm run dev --workspace=client",
         "build": "npm run build --workspace=client",
+        "build:readable": "npm run build:readable --workspace=client",
         "build:watch": "npm run build:watch --workspace=client",
         "preview": "npm run preview --workspace=client",
         "start": "npm run start --workspace=server",

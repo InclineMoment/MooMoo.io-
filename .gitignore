@@ -16,4 +16,8 @@ node_modules/
 .vscode/
 .idea/
 .DS_Store
-Thumbs.db
+Thumbs.dbnode_modules/
+**/node_modules/
+dist/
+**/.cache/
+*.log

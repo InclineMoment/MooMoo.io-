@@ -1,4 +1,4 @@
-const soundManager = function (config, source) {
+export default function (config, source) {
     var tmpSound;
     this.sounds = [];
     this.active = true;
@@ -30,4 +30,3 @@ const soundManager = function (config, source) {
         }
     };
 };
-export default soundManager;

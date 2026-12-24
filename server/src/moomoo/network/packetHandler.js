@@ -52,7 +52,7 @@ function sendAtckState(player, mouseState, dir) {
   if (!player.alive) {
     return;
   }
-  if (dir) {
+  if (isValidDirection(dir)) {
     player.dir = dir;
   }
   player.mouseState = mouseState;
@@ -75,64 +75,120 @@ function sendMoveDir(player, dir) {
     player.moveDir = dir;
   }
 }
-function sendDir(player, dir) {
-  if (player.alive) {
-    player.dir = dir;
-  }
+function isValidDirection(dir) {
+  return typeof dir === "number" &&
+    Number.isFinite(dir) &&
+    dir >= -Math.PI &&
+    dir <= Math.PI;
 }
-function selectToBuild(player, index, weapon) {
-  if (!player.alive || !Number.isInteger(index)) {
+function sendDir(player, dir) {
+  if (!player.alive || !isValidDirection(dir)) {
     return;
   }
+
+  player.dir = dir;
+}
+function selectToBuild(game, player, index, weapon) {
+  if (!player.alive) {
+    return;
+  }
+
+  if (!Number.isInteger(index)) {
+    game.kick(player.id);
+    return;
+  }
+
   if (weapon) {
     const w = items.weapons[index];
+
     if (!w || player.weapons[w.type] !== index) {
+      game.kick(player.id);
       return;
     }
+
     player.buildIndex = -1;
     player.weaponIndex = index;
   } else {
     const item = items.list[index];
+
     if (!item || !player.items.includes(index)) {
+      game.kick(player.id);
       return;
     }
-    player.buildIndex = !player.canBuild(item) || player.buildIndex === index ? -1 : index;
+
+    player.buildIndex = !player.canBuild(item) || player.buildIndex === index
+      ? -1
+      : index;
   }
 }
 function isUpgradeOption(player, index) {
   const weaponCount = items.weapons.length;
-  if (index < weaponCount) {
-    const w = items.weapons[index];
-    return w.age === player.upgrAge && (w.pre === undefined || player.weapons.includes(w.pre));
+  const totalCount = weaponCount + items.list.length;
+
+  if (
+    !Number.isInteger(index) ||
+    index < 0 ||
+    index >= totalCount
+  ) {
+    return false;
   }
+
+  if (index < weaponCount) {
+    const weapon = items.weapons[index];
+
+    return !!weapon &&
+      weapon.age === player.upgrAge &&
+      (weapon.pre === undefined || player.weapons.includes(weapon.pre));
+  }
+
   const item = items.list[index - weaponCount];
-  return !!item && item.age === player.upgrAge && (item.pre === undefined || player.items.includes(item.pre));
+
+  return !!item &&
+    item.age === player.upgrAge &&
+    (item.pre === undefined || player.items.includes(item.pre));
 }
 function sendUpgrade(game, player, index) {
-  if (!player.alive || player.upgradePoints <= 0 || !Number.isInteger(index) || index < 0 || index >= items.weapons.length + items.list.length) {
+  if (!player.alive) {
     return;
   }
+
   if (!isUpgradeOption(player, index)) {
+    game.kick(player.id);
     return;
   }
+
+  if (player.upgradePoints <= 0) {
+    return;
+  }
+
   if (items.weapons[index]) {
     if (player.weaponIndex < 9 && index < 9) {
       player.weaponIndex = index;
     } else if (!(player.weaponIndex < 9) && !(index < 9)) {
       player.weaponIndex = index;
     }
+
     player.weapons[index < 9 ? 0 : 1] = index;
     game.send(player.id, "V", player.weapons, 1);
   } else {
     index -= items.weapons.length;
+
     const item = items.list[index];
+
     if (!item) {
+      game.kick(player.id);
       return;
     }
-    if (player.buildIndex !== -1 && items.list[player.buildIndex]?.group.id === item.group.id) {
+
+    if (
+      player.buildIndex !== -1 &&
+      items.list[player.buildIndex]?.group.id === item.group.id
+    ) {
       player.buildIndex = index;
     }
+
     let added = false;
+
     for (let i = 0; i < player.items.length; i++) {
       if (items.list[player.items[i]].group.id === item.group.id) {
         player.items[i] = index;
@@ -140,13 +196,17 @@ function sendUpgrade(game, player, index) {
         break;
       }
     }
+
     if (!added) {
       player.items.push(index);
     }
+
     game.send(player.id, "V", player.items);
   }
+
   player.upgrAge++;
   player.upgradePoints--;
+
   game.send(player.id, "U", player.upgradePoints, player.upgrAge);
 }
 function sendLockDirOrAutoGather(player, type) {
@@ -326,7 +386,7 @@ export function handlePacket(game, player, type, args = []) {
       sendDir(player, args[0]);
       break;
     case "z":
-      selectToBuild(player, args[0], args[1]);
+      selectToBuild(game, player, args[0], args[1]);
       break;
     case "H":
       sendUpgrade(game, player, args[0]);
