@@ -69,7 +69,8 @@ mkcert -key-file certs/localhost-key.pem -cert-file certs/localhost-cert.pem loc
 Start the development environment:
 
 ```bash
-npm run start:dev
+npm run build
+npm run start
 ```
 
 ### Local Server
