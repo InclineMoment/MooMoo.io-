@@ -1,0 +1,21 @@
+[
+  {
+        "region": "local",
+        "regionName": "Local",
+        "name": "LC",
+        "key": "LC",
+        "playerCount": 0,
+        "playerCapacity": 40,
+        "isPrivate": false,
+        "port": 8080
+    },
+    {
+    "region": "us-east",
+    "name": "DV1",
+    "key": "sgs-dv1-zzzz",
+    "playerCapacity": 40,
+    "playerCount": 0,
+    "sandbox": false,
+    "version": "0.0.9"
+  }
+]

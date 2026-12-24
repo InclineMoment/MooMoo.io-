@@ -1,0 +1,78 @@
+[
+  {
+    "region": "local",
+    "regionName": "Local",
+    "name": "LC",
+    "key": "LC",
+    "playerCount": 0,
+    "playerCapacity": 40,
+    "isPrivate": false,
+    "port": 8080
+  },
+  {
+    "region": "eu",
+    "regionName": "Frankfurt",
+    "name": "TC",
+    "key": "sbx-2nn2b-gbnfh",
+    "playerCapacity": 40,
+    "playerCount": 0,
+    "state": "Ready",
+    "sandbox": "true",
+    "version": "1.31"
+  },
+  {
+    "region": "eu",
+    "regionName": "Frankfurt",
+    "name": "UW",
+    "key": "sbm-9gnch-v7hjw",
+    "playerCapacity": 40,
+    "playerCount": 0,
+    "state": "Reserved",
+    "sandbox": "true",
+    "version": "1.31"
+  },
+  {
+    "region": "na",
+    "regionName": "Miami",
+    "name": "PB",
+    "key": "sbm-7x6wl-dfckc",
+    "playerCapacity": 40,
+    "playerCount": 0,
+    "state": "Reserved",
+    "sandbox": "true",
+    "version": "1.31"
+  },
+  {
+    "region": "na",
+    "regionName": "Miami",
+    "name": "WE",
+    "key": "sbx-zl8dz-4c5ln",
+    "playerCapacity": 40,
+    "playerCount": 0,
+    "state": "Ready",
+    "sandbox": "true",
+    "version": "1.31"
+  },
+  {
+    "region": "sea",
+    "regionName": "Singapore",
+    "name": "BR",
+    "key": "sbx-rnh6s-2p789",
+    "playerCapacity": 40,
+    "playerCount": 0,
+    "state": "Ready",
+    "sandbox": "true",
+    "version": "1.31"
+  },
+  {
+    "region": "sea",
+    "regionName": "Singapore",
+    "name": "RD",
+    "key": "sbm-kbltl-vtt26",
+    "playerCapacity": 40,
+    "playerCount": 0,
+    "state": "Ready",
+    "sandbox": "true",
+    "version": "1.31"
+  }
+]
