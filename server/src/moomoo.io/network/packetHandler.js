@@ -73,9 +73,6 @@ function sendAtckState(player, mouseState, dir) {
   if (!player.alive) {
     return;
   }
-  if (isValidDirection(dir)) {
-    player.dir = dir;
-  }
   player.mouseState = mouseState;
   if (mouseState) {
     if (player.buildIndex >= 0) {
@@ -97,14 +94,8 @@ function sendMoveDir(player, dir) {
     player.moveDir = dir;
   }
 }
-function isValidDirection(dir) {
-  return typeof dir === "number" &&
-    Number.isFinite(dir) &&
-    dir >= -Math.PI &&
-    dir <= Math.PI;
-}
 function sendDir(player, dir) {
-  if (!player.alive || !isValidDirection(dir)) {
+  if (!player.alive) {
     return;
   }
 
