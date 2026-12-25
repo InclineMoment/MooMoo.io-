@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Generated client build
+/client/public/
+
+# Logs
+*.log
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.dbnode_modules/
+**/node_modules/
+dist/
+**/.cache/
+*.log

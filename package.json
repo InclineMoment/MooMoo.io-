@@ -1,0 +1,20 @@
+{
+    "name": "v1.7.6",
+    "private": true,
+    "workspaces": [
+        "client",
+        "server"
+    ],
+    "scripts": {
+        "dev": "npm run dev --workspace=client",
+        "build": "npm run build --workspace=client",
+        "build:readable": "npm run build:readable --workspace=client",
+        "build:watch": "npm run build:watch --workspace=client",
+        "preview": "npm run preview --workspace=client",
+        "start": "npm run start --workspace=server",
+        "start:dev": "concurrently -k -n client:8080,server:8080 \"npm run build:watch\" \"npm run start\""
+    },
+    "devDependencies": {
+        "concurrently": "^9.2.5"
+    }
+}
