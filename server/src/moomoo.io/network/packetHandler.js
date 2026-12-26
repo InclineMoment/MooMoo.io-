@@ -73,6 +73,9 @@ function sendAtckState(player, mouseState, dir) {
   if (!player.alive) {
     return;
   }
+  if (player.buildIndex >= 0 && typeof dir === "number" && Number.isFinite(dir)) {
+    player.dir = dir;
+  }
   player.mouseState = mouseState;
   if (mouseState) {
     if (player.buildIndex >= 0) {
