@@ -108,19 +108,24 @@ function selectToBuild(player, index, weapon) {
   if (!player.alive || !Number.isInteger(index)) {
     return;
   }
+
   if (weapon) {
     const w = items.weapons[index];
+
     if (!w || player.weapons[w.type] !== index) {
       return;
     }
+
     player.buildIndex = -1;
     player.weaponIndex = index;
   } else {
     const item = items.list[index];
+
     if (!item || !player.items.includes(index)) {
       return;
     }
-    player.buildIndex = !player.canBuild(item) || player.buildIndex === index ? -1 : index;
+
+    player.buildIndex = player.buildIndex === index ? -1 : index;
   }
 }
 
