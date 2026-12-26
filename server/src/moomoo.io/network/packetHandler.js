@@ -388,7 +388,8 @@ function handlePacket(game, player, type, args = []) {
       sendUpgrade(game, player, args[0]);
       break;
     case "7":
-      sendLockDirOrAutoGather(player, args[0]);
+    case 7:
+     sendLockDirOrAutoGather(player, args[0]);
       break;
     case "13c":
       storeFunction(game, player, args[0], args[1], args[2]);
