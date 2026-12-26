@@ -175,38 +175,66 @@ function sendLockDirOrAutoGather(player, type) {
 }
 
 function storeFunction(game, player, type, id, index) {
-  if (!player.alive) {
+  if (!player.alive || (index !== 0 && index !== 1)) {
     return;
   }
-  let obj = null;
-  if (id !== 0) {
-    const collection = index ? store.accessories : store.hats;
-    obj = collection.find(item => item.id === id);
-    if (!obj) {
+
+  const isAccessory = index === 1;
+  const collection = isAccessory ? store.accessories : store.hats;
+  const ownership = isAccessory ? player.tails : player.skins;
+
+  if (id === 0) {
+    if (isAccessory) {
+      player.tail = null;
+      player.tailIndex = 0;
+    } else {
+      player.skin = null;
+      player.skinIndex = 0;
+    }
+
+    game.send(player.id, "us", 1, 0, index);
+    return;
+  }
+
+  if (!Number.isInteger(id)) {
+    return;
+  }
+
+  const obj = collection.find(item => item.id === id);
+
+  if (!obj) {
+    return;
+  }
+
+  if (type === 1) {
+    if (ownership[id]) {
       return;
     }
+
+    if (obj.price > player.points) {
+      return;
+    }
+
+    player.addResource(3, -obj.price);
+    ownership[id] = 1;
+
+    game.send(player.id, "us", 0, id, index);
+    return;
   }
-  if (index) {
-    if (type) {
-      if (obj.price <= player.points) {
-        player.addResource(3, -obj.price);
-        game.send(player.id, "us", 0, id, index);
-      }
-    } else {
-      player.tail = obj;
-      player.tailIndex = id;
-      game.send(player.id, "us", 1, id, index);
-    }
-  } else if (type) {
-    if (obj.price <= player.points) {
-      player.addResource(3, -obj.price);
-      game.send(player.id, "us", 0, id, index);
-    }
+
+  if (type !== 0 || !ownership[id]) {
+    return;
+  }
+
+  if (isAccessory) {
+    player.tail = obj;
+    player.tailIndex = id;
   } else {
     player.skin = obj;
     player.skinIndex = id;
-    game.send(player.id, "us", 1, id, index);
   }
+
+  game.send(player.id, "us", 1, id, index);
 }
 
 function createAlliance(game, player, name) {
