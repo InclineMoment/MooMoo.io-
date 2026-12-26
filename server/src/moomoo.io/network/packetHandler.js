@@ -379,6 +379,7 @@ function handlePacket(game, player, type, args = []) {
       sendMoveDir(player, args[0]);
       break;
     case "2":
+    case 2:
       sendDir(player, args[0]);
       break;
     case "5":
